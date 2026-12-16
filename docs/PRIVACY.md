@@ -1,0 +1,19 @@
+# Chính sách quyền riêng tư & An toàn dữ liệu — PDHKey
+
+## 1. Xử lý ngoại tuyến & Không thu thập văn bản
+- Bộ gõ PDHKey hoạt động **100% ngoại tuyến** đối với toàn bộ tính năng nhập liệu tiếng Việt, gõ tắt và quản lý cấu hình.
+- Bộ nhớ tạm của bộ gõ chỉ lưu duy nhất âm tiết đang soạn hiện tại (`<= 32` ký tự) và bị xóa ngay khi gặp dấu cách, dấu câu, phím điều hướng, click chuột hoặc chuyển cửa sổ.
+- PDHKey **không** ghi tệp nhật ký phím bấm (keylogger), **không** lưu nội dung người dùng đã gõ, **không** sử dụng clipboard để thay thế chữ và **không** gửi bất kỳ nội dung gõ nào qua mạng.
+
+## 2. Bảo vệ ô mật khẩu & Cửa sổ nhạy cảm
+- PDHKey theo dõi sự kiện thay đổi tiêu điểm (`SetWinEventHook`) và truy vấn thuộc tính `IsPassword` của UI Automation trên một luồng riêng biệt (không đọc nội dung văn bản trong ô nhập).
+- Khi tiêu điểm thay đổi, kết quả phân loại cũ bị vô hiệu hóa ngay lập tức và bàn phím được chuyển thẳng (`pass-through`) cho tới khi xác nhận an toàn.
+- PDHKey bỏ qua ô mật khẩu, màn hình đăng nhập/UAC, cửa sổ nâng quyền quản trị (UIPI) và thanh địa chỉ trình duyệt có gợi ý tự hoàn thành.
+
+## 3. Kết nối mạng duy nhất: Kiểm tra & Tải cập nhật
+- Lưu lượng mạng duy nhất của PDHKey là khi người dùng chủ động kiểm tra/tải cập nhật từ `https://api.github.com/repos/phamduchieu3112/pdh-key-releases/releases/latest` (hoặc mở trang Releases công khai).
+- Kết nối sử dụng HTTPS ẩn danh, không cần đăng nhập GitHub hay token cá nhân.
+- Tệp cài đặt được đối chiếu chữ ký băm **SHA-256** với `SHA256SUMS.txt` và kiểm tra phần đầu thực thi PE (`MZ`) trước khi chạy; mọi sai lệch đều hủy cài đặt và xóa tệp tạm.
+
+## 4. Trạng thái chữ ký số
+- Phiên bản `v0.1.0` chưa được ký số Authenticode. Kiểm tra SHA-256 giúp xác minh tính toàn vẹn của tệp tải về so với bản phát hành công khai, nhưng **không thay thế** xác thực danh tính nhà phát hành của chứng thư số.
