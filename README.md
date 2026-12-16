@@ -1,56 +1,79 @@
-# PDHKey — Bộ gõ tiếng Việt cho Windows 11 x64
+# PDHKey — Bộ gõ tiếng Việt & đa ngôn ngữ gọn nhẹ cho Windows, Linux và macOS
 
-**PDHKey** là bộ gõ tiếng Việt nhẹ, an toàn và bảo vệ quyền riêng tư dành cho Windows 11 x64, hỗ trợ **Telex**, **VNI**, **Unicode dựng sẵn**, chuyển nhanh **Việt / Anh (`Alt+Z`)**, ghi nhớ theo ứng dụng, gõ tắt theo từ và tích hợp chuyển bộ gõ Windows (Nhật, Trung, Hàn…).
+**PDHKey** là bộ gõ tiếng Việt và đa ngôn ngữ mã nguồn riêng tư viết bằng Rust (Win32 / TSF COM / IBus / CoreGraphics + egui), tập trung vào độ chính xác của âm tiết, tự động khôi phục từ tiếng Anh/mã nguồn, an toàn dữ liệu và cập nhật ẩn danh qua GitHub Releases.
 
-> Kho lưu trữ này chỉ chứa **tài liệu người dùng, thông tin phát hành, bộ cài đặt và mã kiểm tra toàn vẹn SHA-256** để ứng dụng có thể kiểm tra và tải bản cập nhật ẩn danh qua HTTPS.
+## Tính năng nổi bật (v0.2.0)
 
-## Tải xuống bản mới nhất (v0.1.0)
+- **4 kiểu gõ tiếng Việt**: Hỗ trợ đầy đủ **Telex**, **Simple Telex** (không chuyển `w` đầu từ), **VNI** và **VIQR** (kèm thoát phím `\` và hoàn tác phím lặp `a'' → a'`, `ee → ê → ee`, `dd → đ → dd`, `as → á → as`, `a11 → a1`).
+- **3 bảng mã đầu ra**: **Unicode dựng sẵn** (mặc định), **TCVN3 (ABC)** và **VNI-Windows**.
+- **Kiểm tra chính tả & Khôi phục tiếng Anh / mã nguồn**: Tự động phát hiện từ tiếng Anh hoặc định danh lập trình (`software`, `windows`, `rust`, `struct`, `getElementById`…) trong câu Việt–Anh tại ranh giới từ và hoàn nguyên chính xác mà không làm hỏng từ tiếng Việt hợp lệ.
+- **Quy tắc âm tiết chuẩn**: Bảo toàn chữ hoa/thường và Caps Lock, quy tắc `qu`/`gi`, `ươ`/`uyê`, hai kiểu đặt dấu thanh (`hòa` mặc định hoặc `hoà`), sửa dấu, xóa theo ranh giới từ và tùy chọn `w → ư` (Telex chuẩn).
+- **Bộ gõ đa ngôn ngữ tích hợp (Nhật, Trung, Hàn)**:
+  - **Tiếng Nhật**: Romaji → Hiragana/Katakana + từ điển Kanji ngoại tuyến (`Space` chọn ứng viên, `Enter` xác nhận, `Escape` hủy).
+  - **Tiếng Trung**: Pinyin → Hán tự giản thể ngoại tuyến (`Space` hoặc phím `1`–`9` chọn từ).
+  - **Tiếng Hàn**: Hangul 2-beolsik tự động ghép/tách âm tiết Jamo chuẩn (`gksrmf → 한글`, `ekfrl → 달기`).
+  - Vẫn giữ khả năng liệt kê và chuyển trực tiếp các bộ gõ Windows có sẵn, tự động tạm dừng khi IME khác đang hoạt động.
+- **Tích hợp IDE & Tiện ích VS Code**: Chế độ thông minh cho IDE/Terminal cùng tiện ích `pdhkey-vscode` tự động chuyển `V` trong comment/chuỗi/Markdown và `E` khi viết mã nguồn.
+- **Windows TSF TIP (`pdhkey_tsf.dll`)**: Bổ sung COM DLL Text Services Framework tùy chọn bên cạnh engine hook `WH_KEYBOARD_LL` ổn định mặc định.
+- **Đa nền tảng**: Bộ cài Windows 11 x64 (`.exe`), gói Linux IBus (`.tar.gz`), gói macOS `PDHKey.app` dùng `CGEventTap` (`.tar.gz`) và gói tiện ích VS Code (`.zip`).
+- **Cập nhật ẩn danh qua HTTPS**: Kiểm tra và tải bản mới từ kho phát hành công khai (`phamduchieu3112/pdh-key-releases`), đối chiếu bắt buộc **SHA-256** trước khi cài, giữ nguyên cấu hình.
 
-- **Trang phát hành (Releases)**: https://github.com/phamduchieu3112/pdh-key-releases/releases/latest
-- **Tệp cài đặt Windows 11 x64**: `PDHKey-Setup-v0.1.0-x64.exe`
-- **Tệp kiểm tra toàn vẹn**: `SHA256SUMS.txt`
+## Cài đặt & Gỡ cài đặt (Windows 11 x64)
 
-### Kiểm tra mã băm SHA-256 trước khi cài
-Mở PowerShell tại thư mục chứa tệp vừa tải và chạy:
-```powershell
-Get-FileHash .\PDHKey-Setup-v0.1.0-x64.exe -Algorithm SHA256
-```
-Đối chiếu chuỗi băm in ra với tệp `SHA256SUMS.txt` đi kèm trong cùng bản phát hành.
+### Cài đặt
+1. Tải `PDHKey-Setup-v0.2.0-x64.exe` và `SHA256SUMS.txt` từ trang [Releases](https://github.com/phamduchieu3112/pdh-key-releases/releases).
+2. Kiểm tra tính toàn vẹn SHA-256 trong PowerShell:
+   ```powershell
+   Get-FileHash .\PDHKey-Setup-v0.2.0-x64.exe -Algorithm SHA256
+   ```
+   Đối chiếu kết quả với `SHA256SUMS.txt`.
+3. Chạy bộ cài (hỗ trợ tiếng Việt & tiếng Anh, cài theo tài khoản người dùng, không cần quyền quản trị hay môi trường lập trình).
+4. **Lưu ý tránh xung đột**: Không chạy đồng thời hai bộ gõ tiếng Việt (ví dụ UniKey) cùng lúc với PDHKey.
 
-## Hướng dẫn nhanh (Tiếng Việt & English)
+### Linux & macOS
+- **Linux (`PDHKey-v0.2.0-linux-x86_64.tar.gz`)**: Giải nén và chạy `./install-linux.sh` (tích hợp IBus qua `PDHKey --engine-stdio`), sau đó chọn *PDHKey* trong cài đặt bàn phím IBus.
+- **macOS (`PDHKey-v0.2.0-macos-arm64.tar.gz`)**: Giải nén `PDHKey.app` vào `/Applications`, cấp quyền *Accessibility (Trợ năng)* trong *System Settings → Privacy & Security → Accessibility*.
+- **Tiện ích VS Code (`pdhkey-vscode-v0.2.0.zip`)**: Giải nén tệp `.zip` và xem `README.md` đi kèm (hỗ trợ `--set-mode` / `--engine-stdio`).
 
-### Tiếng Việt
-1. Tải và chạy `PDHKey-Setup-v0.1.0-x64.exe` (hỗ trợ giao diện cài đặt tiếng Việt & tiếng Anh, cài theo tài khoản người dùng, không cần quyền quản trị hay cài đặt Rust/Git).
-2. Khi PDHKey chạy, biểu tượng **V** / **E** sẽ xuất hiện ở khay hệ thống.
-3. Nhấn **`Alt + Z`** hoặc click trái vào biểu tượng khay để chuyển nhanh **Tiếng Việt (V)** / **Tiếng Anh (E)**.
-4. Không bật đồng thời hai bộ gõ tiếng Việt (ví dụ UniKey) cùng lúc với PDHKey.
-5. Để gỡ cài đặt: **Settings → Apps → Installed apps → PDHKey → Uninstall** (cấu hình cá nhân tại `%LOCALAPPDATA%\PDHKey\config.json` được giữ lại mặc định).
+### Gỡ cài đặt (Windows)
+- Mở **Settings → Apps → Installed apps → PDHKey → Uninstall** (hoặc chạy trình gỡ cài đặt trong thư mục cài đặt).
+- Gỡ cài đặt sẽ dọn chương trình, `pdhkey_tsf.dll`, lối tắt và mục tự khởi động, đồng thời giữ lại cấu hình cá nhân tại `%LOCALAPPDATA%\PDHKey\config.json`.
 
-### English Quick Start
-1. Download `PDHKey-Setup-v0.1.0-x64.exe` and verify its SHA-256 hash against `SHA256SUMS.txt`.
-2. Run the per-user installer (works offline; supports English and Vietnamese UI).
-3. Use **`Alt + Z`** or left-click the `V`/`E` tray icon to toggle Vietnamese/English mode.
-4. Right-click the tray icon to switch Telex/VNI, access installed Windows East Asian IMEs, open Settings, or check for updates.
+## Phím tắt mặc định
 
-## Ảnh chụp màn hình
+| Phím tắt | Chức năng |
+| --- | --- |
+| `Alt + Z` | Chuyển đổi nhanh chế độ Tiếng Việt (`V`) / Tiếng Anh (`E`) |
+| Click trái biểu tượng khay | Đổi chế độ `V` / `E` |
+| Click phải biểu tượng khay | Mở menu kiểu gõ, bảng mã, ngôn ngữ tích hợp, bộ gõ Windows, Cài đặt, Cập nhật, Thoát |
 
-| Tổng quan & Gõ thử (Sáng) | Kiểu gõ & Phím tắt (Tối) |
+## Ảnh chụp màn hình thực tế
+
+| Giao diện Sáng (Tổng quan & Gõ thử) | Giao diện Tối (Kiểu gõ & Phím tắt) |
 | --- | --- |
 | ![Tổng quan](docs/screenshots/app-overview-light.png) | ![Kiểu gõ](docs/screenshots/app-typing-dark.png) |
 
-| Bộ gõ Windows | Trình cài đặt PDHKey |
+| Bộ gõ đa ngôn ngữ & TSF TIP | Trình cài đặt PDHKey |
 | --- | --- |
 | ![Bộ gõ khác](docs/screenshots/app-ime-light.png) | ![Bộ cài đặt](docs/screenshots/installer-select-dir-vi.png) |
 
-## Quyền riêng tư & Giới hạn đã biết (v0.1.0)
+## Quyền riêng tư & An toàn dữ liệu
 
-- **Quyền riêng tư**: Mọi thao tác xử lý tiếng Việt diễn ra cục bộ trên máy người dùng; không lưu lịch sử phím, không gửi nội dung gõ lên mạng, không dùng clipboard để thay chữ và tự động bỏ qua ô mật khẩu nhận diện qua UI Automation. Xem [docs/PRIVACY.md](docs/PRIVACY.md).
-- **Chữ ký số**: Bộ cài v0.1.0 hiện chưa được ký số Authenticode. Windows SmartScreen có thể hiển thị cảnh báo với tệp mới; hãy luôn kiểm tra SHA-256 trước khi chạy và không tắt các lớp bảo vệ của Windows.
-- **Cửa sổ Administrator / UAC**: Do PDHKey chạy quyền người dùng bình thường, Windows UIPI chặn gửi phím vào cửa sổ đang chạy Run as Administrator hoặc màn hình UAC.
-- **Thanh địa chỉ trình duyệt**: PDHKey bỏ qua an toàn thanh địa chỉ có gợi ý tự hoàn thành để tránh mất hoặc lặp chữ; các ô nhập và trình soạn thảo trong trang web hoạt động bình thường.
+- Mọi xử lý gõ tiếng Việt và Nhật/Trung/Hàn diễn ra **hoàn toàn cục bộ và ngoại tuyến**, chỉ giữ trạng thái của âm tiết đang nhập.
+- **Không** lưu lịch sử phím, **không** đọc nội dung văn bản người dùng, **không** gửi dữ liệu gõ lên mạng, **không** sử dụng clipboard để thay chữ.
+- Tự động bỏ qua ô mật khẩu (Windows UI Automation `IsPassword` / `ES_PASSWORD`, macOS `IsSecureEventInputEnabled`).
+- Xem chi tiết tại [docs/PRIVACY_AND_SECURITY.md](docs/PRIVACY_AND_SECURITY.md).
 
-## Tài liệu
+## Giới hạn đã biết (v0.2.0)
 
-- [Quyền riêng tư & Bảo mật](docs/PRIVACY.md)
+- **Chữ ký số**: Bộ cài công khai hiện **chưa được ký số Authenticode** do chưa có chứng thư ký mã thương mại (OV/EV), dù quy trình ký `signtool.exe` đã được tích hợp sẵn. Windows SmartScreen có thể hiển thị cảnh báo; hãy đối chiếu SHA-256 trước khi chạy và không tắt bảo vệ hệ thống.
+- **Ứng dụng chạy quyền quản trị (Administrator / UAC)**: PDHKey chạy ở quyền người dùng bình thường và không tự nâng quyền, nên Windows UIPI chặn gửi phím vào cửa sổ đang chạy Run as Administrator hoặc màn hình UAC.
+- **Thanh địa chỉ trình duyệt (Omnibox)**: Để tránh mất hoặc lặp ký tự khi trình duyệt gợi ý tự hoàn thành, PDHKey bỏ qua an toàn thanh địa chỉ của trình duyệt; các ô `<input>`, `<textarea>` và `contenteditable` trên trang web hoạt động bình thường.
+
+## Tài liệu bổ sung
+
+- [Hướng dẫn tiếng Anh (English Guide)](docs/GUIDE_EN.md)
+- [Quyền riêng tư & Bảo mật](docs/PRIVACY_AND_SECURITY.md)
 - [Khắc phục sự cố](docs/TROUBLESHOOTING.md)
-- [Lịch sử phiên bản](CHANGELOG.md)
+- [Lịch sử phiên bản (CHANGELOG)](CHANGELOG.md)
+
