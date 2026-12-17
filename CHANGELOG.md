@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.2] - 2026-12-17
+
+- Sửa lỗi PDHKey không tự chạy khi đăng nhập Windows dù đã bật **Khởi động cùng Windows**. Bộ cài dọn mục khởi động cũ nếu mục này trỏ đến đúng tệp PDHKey của bản đang nâng cấp.
+- Giảm số ký tự phải xóa khi đặt dấu tiếng Việt trong các ô nhập tương thích trên Chrome và Edge.
+- Giữ dấu VNI khi nhấn phím cách hoặc Enter và giữ kết quả hoàn tác khi gõ lặp phím.
+
 ## [0.2.0] - 2026-12-17
 
 ### Added

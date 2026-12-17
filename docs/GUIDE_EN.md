@@ -1,4 +1,4 @@
-# PDHKey — English User Guide (v0.2.0)
+# PDHKey — English User Guide (v0.2.2)
 
 **PDHKey** is a lightweight, privacy-first Vietnamese and multilingual input method for **Windows 11 x64**, **Linux (IBus)**, and **macOS**, built with Rust and an on-demand egui settings window.
 
@@ -15,11 +15,11 @@
 - **Anonymous Public Updates**: Checks `https://api.github.com/repos/phamduchieu3112/pdh-key-releases/releases/latest` over HTTPS and enforces SHA-256 verification before launching or staging updates.
 
 ## Installation
-- **Windows 11 x64**: Download `PDHKey-Setup-v0.2.0-x64.exe` and `SHA256SUMS.txt` from [Releases](https://github.com/phamduchieu3112/pdh-key-releases/releases), verify SHA-256 (`Get-FileHash`), and run the installer. Ensure no other Vietnamese IME (e.g., UniKey) is running simultaneously.
-- **Linux x86_64**: Extract `PDHKey-v0.2.0-linux-x86_64.tar.gz` and run `./install-linux.sh` to register the IBus engine.
-- **macOS arm64**: Extract `PDHKey-v0.2.0-macos-arm64.tar.gz`, move `PDHKey.app` to `/Applications`, and grant Accessibility permission in System Settings.
+- **Windows 11 x64**: Download `PDHKey-Setup-v0.2.2-x64.exe` and `SHA256SUMS.txt` from [Releases](https://github.com/phamduchieu3112/pdh-key-releases/releases), verify SHA-256 (`Get-FileHash`), and run the installer. Ensure no other Vietnamese IME (e.g., UniKey) is running simultaneously.
+- **Linux x86_64**: Extract `PDHKey-v0.2.2-linux-x86_64.tar.gz` and run `./install-linux.sh` to register the IBus engine.
+- **macOS arm64**: Extract `PDHKey-v0.2.2-macos-arm64.tar.gz`, move `PDHKey.app` to `/Applications`, and grant Accessibility permission in System Settings.
 
-## Known Limitations (v0.2.0)
+## Known Limitations (v0.2.2)
 - **Code Signing**: Public release artifacts are not yet Authenticode/Apple-notarized (commercial certificate not supplied), although `scripts/sign-artifact.ps1` is included for certificate-backed builds. Always verify SHA-256 against `SHA256SUMS.txt`.
 - **Elevated Windows (UIPI)**: Runs as standard user on Windows; cannot inject keystrokes into elevated (Administrator) windows or UAC prompts.
 - **Browser Address Bar**: Safely passes through browser omniboxes/address bars with inline autocomplete to prevent character loss or duplication. Web `<input>`, `<textarea>`, and `contenteditable` fields work normally.
