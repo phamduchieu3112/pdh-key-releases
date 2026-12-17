@@ -1,10 +1,25 @@
 # Changelog
 
+## [0.3.0] - 2026-12-17
+
+### Changed
+- **Thiết kế lại toàn bộ 7 tab giao diện cài đặt theo ngôn ngữ Liquid Glass**: Tách rõ lớp điều hướng/bộ chọn kính bán trong suốt (viền sáng 1 px vật lý và điểm nhấn phản sáng dấu mũ logo PDHKey) với lớp nội dung tĩnh tương phản cao chuẩn WCAG AA cho cả giao diện Sáng, Tối và Hệ thống.
+- **Tổng quan & Gõ thử**: Đưa tên ngôn ngữ đang bật cạnh bộ chọn kính 5 chế độ (`V / E / 日 / 中 / 한`), giữ nút chuyển nhanh `V / E`, hiển thị kiểu gõ, bảng mã và phím tắt dạng phím bấm trực quan; mở rộng ô gõ thử trực tiếp kèm nút Xóa / Chèn mẫu, làm rõ cảnh báo xung đột bộ gõ và thu gọn hướng dẫn phụ.
+- **Kiểu gõ, Ứng dụng, Gõ tắt, Bộ gõ khác, Cập nhật & Giới thiệu**: Bổ sung bộ chọn loại trừ cho kiểu gõ/bảng mã/dấu thanh, công tắc mượt mà có giải thích khi vô hiệu hóa (`W → Ư`), bố cục cột rõ ràng cho ứng dụng/gõ tắt dài và trạng thái trống có hướng dẫn, tách biệt trạng thái TSF với hành động cần quyền Admin (UAC), và luồng cập nhật một hành động chính theo từng trạng thái.
+- **Chuyển động có mục đích & Hiệu năng**: Hoạt ảnh trượt liên tục ở bộ chọn ngôn ngữ, thanh điều hướng, công tắc và đổi theme (tôn trọng cài đặt giảm chuyển động và giảm trong suốt của hệ điều hành), không có vòng repaint khi đứng yên.
+
 ## [0.2.2] - 2026-12-17
 
-- Sửa lỗi PDHKey không tự chạy khi đăng nhập Windows dù đã bật **Khởi động cùng Windows**. Bộ cài dọn mục khởi động cũ nếu mục này trỏ đến đúng tệp PDHKey của bản đang nâng cấp.
-- Giảm số ký tự phải xóa khi đặt dấu tiếng Việt trong các ô nhập tương thích trên Chrome và Edge.
-- Giữ dấu VNI khi nhấn phím cách hoặc Enter và giữ kết quả hoàn tác khi gõ lặp phím.
+- Sửa khởi động cùng Windows cho tài khoản hiện tại. Bộ cài dọn mục đăng ký sai của bản cũ nếu mục đó trỏ đến đúng tệp PDHKey.
+- Giảm hiện tượng chữ biến mất tạm thời khi đặt dấu trong ô nhập phù hợp trên Chrome và Edge.
+- Giữ dấu VNI khi nhấn cách hoặc Enter và giữ kết quả hoàn tác bằng phím lặp.
+- Đồng bộ phiên bản bộ cài Windows, gói Linux, macOS và tiện ích VS Code.
+
+## [0.2.1] - Bản thử Windows
+
+- Giảm cấp phát khi đặt dấu Unicode và tránh sao chép bảng gõ tắt trên mỗi phím.
+- Chuyển lưu cấu hình ra khỏi luồng xử lý bàn phím.
+- Giữ dấu VNI khi kết thúc từ và giữ cách gõ phím lặp để hoàn tác.
 
 ## [0.2.0] - 2026-12-17
 
