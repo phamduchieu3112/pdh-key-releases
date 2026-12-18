@@ -6,9 +6,9 @@
   <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Download PDHKey from Microsoft Store" />
 </a>
 
-## Tính năng nổi bật (v0.3.0)
+## Tính năng nổi bật (v0.3.1)
 
-- **Giao diện Liquid Glass (v0.3.0)**: Thanh điều hướng trái, bộ chọn nhanh 5 ngôn ngữ (`V / E / 日 / 中 / 한`) và các điều khiển chọn lọc dùng vật liệu kính bán trong suốt với đường cong phản sáng lấy cảm hứng từ dấu mũ logo PDHKey; tách lớp nội dung tĩnh tương phản cao chuẩn WCAG AA ở cả giao diện Sáng và Tối, tự tôn trọng tùy chọn giảm chuyển động và giảm trong suốt của hệ điều hành.
+- **Giao diện Liquid Glass**: Thanh điều hướng trái, bộ chọn nhanh 5 ngôn ngữ (`V / E / 日 / 中 / 한`) và các điều khiển chọn lọc dùng vật liệu kính bán trong suốt với đường cong phản sáng lấy cảm hứng từ dấu mũ logo PDHKey; tách lớp nội dung tĩnh tương phản cao chuẩn WCAG AA ở cả giao diện Sáng và Tối, tự tôn trọng tùy chọn giảm chuyển động và giảm trong suốt của hệ điều hành.
 - **4 kiểu gõ tiếng Việt**: Hỗ trợ đầy đủ **Telex**, **Simple Telex** (không chuyển `w` đầu từ), **VNI** và **VIQR** (kèm thoát phím `\` và hoàn tác phím lặp `a'' → a'`, `ee → ê → ee`, `dd → đ → dd`, `as → á → as`, `a11 → a1`).
 - **3 bảng mã đầu ra**: **Unicode dựng sẵn** (mặc định), **TCVN3 (ABC)** và **VNI-Windows**.
 - **Kiểm tra chính tả & Khôi phục tiếng Anh / mã nguồn**: Tự động phát hiện từ tiếng Anh hoặc định danh lập trình (`software`, `windows`, `rust`, `struct`, `getElementById`…) trong câu Việt–Anh tại ranh giới từ và hoàn nguyên chính xác mà không làm hỏng từ tiếng Việt hợp lệ.
@@ -32,11 +32,11 @@
 2. Nhấn **Get / Nhận** để cài đặt. Phiên bản Microsoft Store được **Microsoft ký số chính thức** (không gặp cảnh báo SmartScreen), tự động cập nhật trong nền, cài/gỡ sạch sẽ qua Windows Settings và quản lý tự khởi động qua `StartupTask`.
 3. **Lưu ý kỹ thuật bản Store**: Gói MSIX trên Microsoft Store chạy ở quyền người dùng bình thường (không yêu cầu UAC/Admin) và lược bỏ thành phần COM tùy chọn `pdhkey_tsf.dll`, sử dụng cơ chế hook bàn phím chuẩn của PDHKey.
 
-#### Cách 2: Bộ cài độc lập từ GitHub Releases (`PDHKey-Setup-v0.3.0-x64.exe`)
-1. Tải `PDHKey-Setup-v0.3.0-x64.exe` và `SHA256SUMS.txt` từ trang [Releases](https://github.com/phamduchieu3112/pdh-key-releases/releases).
+#### Cách 2: Bộ cài độc lập từ GitHub Releases (`PDHKey-Setup-v0.3.1-x64.exe`)
+1. Tải `PDHKey-Setup-v0.3.1-x64.exe` và `SHA256SUMS.txt` từ trang [Releases](https://github.com/phamduchieu3112/pdh-key-releases/releases).
 2. Kiểm tra tính toàn vẹn SHA-256 trong PowerShell:
    ```powershell
-   Get-FileHash .\PDHKey-Setup-v0.3.0-x64.exe -Algorithm SHA256
+   Get-FileHash .\PDHKey-Setup-v0.3.1-x64.exe -Algorithm SHA256
    ```
    Đối chiếu kết quả với `SHA256SUMS.txt`.
 3. Chạy bộ cài (hỗ trợ tiếng Việt & tiếng Anh, cài theo tài khoản người dùng, không cần quyền quản trị hay môi trường lập trình).
@@ -46,9 +46,9 @@
 - Không cài đặt hoặc chạy song song cả phiên bản **Microsoft Store** và phiên bản **bộ cài `.exe` độc lập** trên cùng một máy để tránh xung đột hook bàn phím.
 
 ### Linux & macOS
-- **Linux (`PDHKey-v0.3.0-linux-x86_64.tar.gz`)**: Giải nén và chạy `./install-linux.sh` (tích hợp IBus qua `PDHKey --engine-stdio`), sau đó chọn *PDHKey* trong cài đặt bàn phím IBus.
-- **macOS (`PDHKey-v0.3.0-macos-arm64.tar.gz`)**: Giải nén `PDHKey.app` vào `/Applications`, cấp quyền *Accessibility (Trợ năng)* trong *System Settings → Privacy & Security → Accessibility*.
-- **Tiện ích VS Code (`pdhkey-vscode-v0.3.0.zip`)**: Xem hướng dẫn tại `integrations/vscode-pdhkey/README.md`.
+- **Linux (`PDHKey-v0.3.1-linux-x86_64.tar.gz`)**: Giải nén và chạy `./install-linux.sh` (tích hợp IBus qua `PDHKey --engine-stdio`), sau đó chọn *PDHKey* trong cài đặt bàn phím IBus.
+- **macOS (`PDHKey-v0.3.1-macos-arm64.tar.gz`)**: Giải nén `PDHKey.app` vào `/Applications`, cấp quyền *Accessibility (Trợ năng)* trong *System Settings → Privacy & Security → Accessibility*.
+- **Tiện ích VS Code (`pdhkey-vscode-v0.3.1.zip`)**: Xem hướng dẫn tại `integrations/vscode-pdhkey/README.md`.
 
 ### Gỡ cài đặt (Windows)
 - **Phiên bản Microsoft Store**: Mở **Settings → Apps → Installed apps → PDHKey → Uninstall** (hoặc gỡ trực tiếp từ Start Menu / Microsoft Store).
@@ -79,7 +79,7 @@
 - Tự động bỏ qua ô mật khẩu (Windows UI Automation `IsPassword` / `ES_PASSWORD`, macOS `IsSecureEventInputEnabled`).
 - Xem chi tiết tại [docs/PRIVACY_AND_SECURITY.md](docs/PRIVACY_AND_SECURITY.md).
 
-## Giới hạn đã biết (v0.3.0)
+## Giới hạn đã biết (v0.3.1)
 
 - **Chữ ký số**: Phiên bản phát hành trên **Microsoft Store** đã được **Microsoft ký số chính thức** và không hiển thị cảnh báo Windows SmartScreen. Ngược lại, bộ cài `.exe` độc lập trên GitHub Releases hiện **chưa được ký số Authenticode** do chưa có chứng thư ký mã thương mại (OV/EV), dù quy trình ký `signtool.exe` đã được tích hợp sẵn — hãy ưu tiên cài từ Microsoft Store hoặc đối chiếu SHA-256 trước khi chạy bản `.exe` và không tắt bảo vệ hệ thống.
 - **Ứng dụng chạy quyền quản trị (Administrator / UAC)**: PDHKey chạy ở quyền người dùng bình thường và không tự nâng quyền, nên Windows UIPI chặn gửi phím vào cửa sổ đang chạy Run as Administrator hoặc màn hình UAC.
@@ -90,4 +90,6 @@
 - [Hướng dẫn tiếng Anh (English Guide)](docs/GUIDE_EN.md)
 - [Quyền riêng tư & Bảo mật](docs/PRIVACY_AND_SECURITY.md)
 - [Khắc phục sự cố](docs/TROUBLESHOOTING.md)
+- [Hướng dẫn biên dịch từ mã nguồn](docs/BUILDING.md)
+- [Hướng dẫn đóng gói & nộp Microsoft Store (MSIX)](docs/MSIX_STORE_GUIDE.md)
 - [Lịch sử phiên bản (CHANGELOG)](CHANGELOG.md)

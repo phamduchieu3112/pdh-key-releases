@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.1] - 2026-12-19
+
+### Changed
+- **Thiết kế lại trang Giới thiệu PDHKey theo chuẩn doanh nghiệp**: Loại bỏ hoàn toàn mục *Giới hạn đã biết*, bổ sung khung logo Liquid Glass, nút **Sao chép thông tin** hệ thống vào clipboard, lưới 3 trụ cột **Kiến trúc bảo mật & Quyền riêng tư** và bố cục 2 cột **Thông số bản dựng** & **Năng lực sản phẩm**.
+- **Tinh gọn tab Ứng dụng (Ứng dụng loại trừ)**: Gỡ bỏ tính năng và giao diện ghi nhớ chế độ V/E theo từng ứng dụng (`per_app_mode` / `app_modes`) để luồng gõ nhất quán theo ngôn ngữ đang chọn, đồng thời vẫn giữ nguyên danh sách ứng dụng loại trừ, tự chuyển tiếng Anh trong Terminal và tương thích ngược khi đọc tệp cấu hình cũ.
+
 ## [0.3.0] - 2026-12-17
 
 ### Added

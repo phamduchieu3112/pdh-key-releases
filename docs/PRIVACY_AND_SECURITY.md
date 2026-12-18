@@ -18,5 +18,5 @@
 - Tệp cài đặt được đối chiếu chữ ký băm **SHA-256** với `SHA256SUMS.txt` và kiểm tra phần đầu tệp thực thi (`MZ` cho `.exe`, gzip cho `.tar.gz`) trước khi chạy; mọi sai lệch đều hủy cài đặt và xóa tệp tạm.
 
 ## 4. Trạng thái chữ ký số
-- **Phiên bản Microsoft Store (`9PLQHVJ5L7L6`, `v0.3.0`)**: Gói MSIX phân phối qua Microsoft Store được **Microsoft ký số chính thức** trước khi phát hành tới người dùng.
-- **Phiên bản độc lập trên GitHub Releases (`v0.3.0`)**: Bộ cài `.exe` phát hành công khai chưa được ký số Authenticode thương mại (do chưa có chứng thư OV/EV), mặc dù quy trình ký `signtool.exe` đã sẵn sàng cho bản build có chứng thư. Kiểm tra SHA-256 giúp xác minh tính toàn vẹn tệp so với bản phát hành công khai, nhưng **không thay thế** xác thực danh tính nhà phát hành của chứng thư số.
+- **Phiên bản Microsoft Store (`9PLQHVJ5L7L6`, `v0.3.1`)**: Gói MSIX phân phối qua Microsoft Store được **Microsoft ký số chính thức** trước khi phát hành tới người dùng.
+- **Phiên bản độc lập trên GitHub Releases (`v0.3.1`)**: Bộ cài `.exe` phát hành công khai chưa được ký số Authenticode thương mại (do chưa có chứng thư OV/EV), mặc dù quy trình ký `signtool.exe` đã sẵn sàng cho bản build có chứng thư. Kiểm tra SHA-256 giúp xác minh tính toàn vẹn tệp so với bản phát hành công khai, nhưng **không thay thế** xác thực danh tính nhà phát hành của chứng thư số.
