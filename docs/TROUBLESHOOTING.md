@@ -1,8 +1,8 @@
 # Khắc phục sự cố — PDHKey
 
 ## 1. Gõ bị nhân đôi dấu hoặc mất chữ
-- **Nguyên nhân phổ biến**: Có một bộ gõ tiếng Việt khác (ví dụ UniKey hoặc bộ gõ Telex/VNI có sẵn của Windows) đang bật cùng lúc với PDHKey.
-- **Cách xử lý**: Tắt hoặc thoát bộ gõ kia, hoặc chuyển bố cục bàn phím Windows về **English (United States)** (`Win + Space`).
+- **Nguyên nhân phổ biến**: Có một bộ gõ tiếng Việt khác (ví dụ UniKey hoặc bộ gõ Telex/VNI có sẵn của Windows) đang bật cùng lúc với PDHKey, hoặc cả bản **Microsoft Store (MSIX)** và bản **bộ cài `.exe` độc lập** của PDHKey đang chạy song song.
+- **Cách xử lý**: Tắt hoặc thoát bộ gõ kia (chỉ giữ một bản PDHKey duy nhất), hoặc chuyển bố cục bàn phím Windows về **English (United States)** (`Win + Space`).
 
 ## 2. Không gõ được tiếng Việt trong cửa sổ chạy quyền Administrator
 - Do cơ chế bảo mật **UIPI** của Windows, ứng dụng chạy ở quyền người dùng bình thường như PDHKey không được phép gửi phím vào tiến trình nâng quyền quản trị. Đây là hành vi bảo mật chuẩn của Windows 11.
@@ -20,11 +20,12 @@
 - Có thể một ứng dụng khác đang chiếm phím tắt này (ví dụ bảng điều khiển card đồ họa). Hãy mở Cài đặt PDHKey → **Kiểu gõ & Phím tắt** để đổi sang phím tắt khác, hoặc dùng nút chuyển `V/E` trực tiếp ở khay hệ thống.
 
 ## 7. TSF TIP trên Windows & quyền Accessibility trên macOS
-- Trên Windows, tính năng **TSF TIP (`pdhkey_tsf.dll`)** là tùy chọn bổ sung và cần quyền Administrator (`regsvr32`) khi đăng ký vào hệ thống; ở chế độ mặc định, PDHKey hoạt động bình thường không cần quyền Admin.
+- Trên Windows, tính năng **TSF TIP (`pdhkey_tsf.dll`)** là tùy chọn bổ sung chỉ có ở bản **bộ cài `.exe` độc lập** và cần quyền Administrator (`regsvr32`) khi đăng ký vào hệ thống; ở chế độ mặc định và trên phiên bản **Microsoft Store**, PDHKey hoạt động bình thường không cần quyền Admin hay UAC.
 - Trên macOS, cần cấp quyền trong *System Settings → Privacy & Security → Accessibility* để bộ gõ hoạt động toàn hệ thống.
 
 ## 8. Lỗi kiểm tra hoặc tải cập nhật
-- Đảm bảo máy có kết nối Internet và không chặn truy cập tới `api.github.com` / `github.com`.
+- Người dùng **Microsoft Store** nhận cập nhật tự động trực tiếp qua Microsoft Store và không sử dụng trình cập nhật GitHub.
+- Với bản bộ cài độc lập, đảm bảo máy có kết nối Internet và không chặn truy cập tới `api.github.com` / `github.com`.
 - Nếu GitHub giới hạn tần suất ẩn danh (HTTP 403/429), chờ vài phút rồi thử lại hoặc bấm **Mở trang GitHub Releases** để tải thủ công kèm kiểm tra `SHA256SUMS.txt`.
 
 ## 9. Notepad mới trên Windows 11 tự đổi chữ sau khi nhấn Space (ví dụ `gõ ` thành `go `)

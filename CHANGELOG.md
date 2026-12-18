@@ -2,6 +2,9 @@
 
 ## [0.3.0] - 2026-12-17
 
+### Added
+- **Phát hành chính thức trên Microsoft Store (MSIX — `9PLQHVJ5L7L6`, xuất bản 2026-12-18)**: Gói MSIX được Microsoft ký số chính thức, tự động cập nhật qua Microsoft Store, dùng `Windows.ApplicationModel.StartupTask` (`PDHKeyStartupTask`) để tự khởi động theo chuẩn Windows và chạy hoàn toàn ở quyền người dùng bình thường (không yêu cầu UAC/Admin hay `pdhkey_tsf.dll`).
+
 ### Changed
 - **Thiết kế lại toàn bộ 7 tab giao diện cài đặt theo ngôn ngữ Liquid Glass**: Tách rõ lớp điều hướng/bộ chọn kính bán trong suốt (viền sáng 1 px vật lý và điểm nhấn phản sáng dấu mũ logo PDHKey) với lớp nội dung tĩnh tương phản cao chuẩn WCAG AA cho cả giao diện Sáng, Tối và Hệ thống.
 - **Tổng quan & Gõ thử**: Đưa tên ngôn ngữ đang bật cạnh bộ chọn kính 5 chế độ (`V / E / 日 / 中 / 한`), giữ nút chuyển nhanh `V / E`, hiển thị kiểu gõ, bảng mã và phím tắt dạng phím bấm trực quan; mở rộng ô gõ thử trực tiếp kèm nút Xóa / Chèn mẫu, làm rõ cảnh báo xung đột bộ gõ và thu gọn hướng dẫn phụ.

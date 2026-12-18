@@ -1,6 +1,10 @@
 # PDHKey — Bộ gõ tiếng Việt & đa ngôn ngữ gọn nhẹ cho Windows, Linux và macOS
 
-**PDHKey** là bộ gõ tiếng Việt và đa ngôn ngữ mã nguồn riêng tư viết bằng Rust (Win32 / TSF COM / IBus / CoreGraphics + egui), tập trung vào độ chính xác của âm tiết, tự động khôi phục từ tiếng Anh/mã nguồn, an toàn dữ liệu và cập nhật ẩn danh qua GitHub Releases.
+**PDHKey** là bộ gõ tiếng Việt và đa ngôn ngữ mã nguồn riêng tư viết bằng Rust (Win32 / TSF COM / IBus / CoreGraphics + egui), tập trung vào độ chính xác của âm tiết, tự động khôi phục từ tiếng Anh/mã nguồn, an toàn dữ liệu và cập nhật ẩn danh qua GitHub Releases hoặc tự động qua Microsoft Store.
+
+<a href="https://apps.microsoft.com/detail/9PLQHVJ5L7L6">
+  <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Download PDHKey from Microsoft Store" />
+</a>
 
 ## Tính năng nổi bật (v0.3.0)
 
@@ -16,12 +20,19 @@
   - Vẫn giữ khả năng liệt kê và chuyển trực tiếp các bộ gõ Windows có sẵn, tự động tạm dừng khi IME khác đang hoạt động.
 - **Tích hợp IDE & Tiện ích VS Code**: Chế độ thông minh cho IDE/Terminal cùng tiện ích `pdhkey-vscode` tự động chuyển `V` trong comment/chuỗi/Markdown và `E` khi viết mã nguồn.
 - **Windows TSF TIP (`pdhkey_tsf.dll`)**: Bổ sung COM DLL Text Services Framework tùy chọn bên cạnh engine hook `WH_KEYBOARD_LL` ổn định mặc định.
-- **Đa nền tảng**: Bộ cài Windows 11 x64 (`.exe`), gói Linux IBus (`.tar.gz`), gói macOS `PDHKey.app` dùng `CGEventTap` (`.tar.gz`) và gói tiện ích VS Code (`.zip`).
-- **Cập nhật ẩn danh qua HTTPS**: Kiểm tra và tải bản mới từ kho phát hành công khai (`phamduchieu3112/pdh-key-releases`), đối chiếu bắt buộc **SHA-256** trước khi cài, giữ nguyên cấu hình.
+- **Đa nền tảng & Microsoft Store**: Phát hành chính thức trên **Microsoft Store** (gói MSIX do Microsoft ký số, cập nhật tự động, chạy hoàn toàn ở quyền người dùng bình thường không cần UAC/Admin), cùng bộ cài Windows 11 x64 (`.exe`), gói Linux IBus (`.tar.gz`), gói macOS `PDHKey.app` dùng `CGEventTap` (`.tar.gz`) và gói tiện ích VS Code (`.zip`).
+- **Cập nhật an toàn**: Bản **Microsoft Store** được Microsoft ký số và cập nhật tự động qua Store; bản độc lập từ GitHub Releases kiểm tra và tải từ kho phát hành công khai (`phamduchieu3112/pdh-key-releases`) qua HTTPS ẩn danh, đối chiếu bắt buộc **SHA-256** trước khi cài và giữ nguyên cấu hình.
 
 ## Cài đặt & Gỡ cài đặt (Windows 11 x64)
 
 ### Cài đặt
+
+#### Cách 1 (Khuyên dùng): Cài đặt từ Microsoft Store
+1. Truy cập trang sản phẩm chính thức: [PDHKey trên Microsoft Store](https://apps.microsoft.com/detail/9PLQHVJ5L7L6) (hoặc mở trực tiếp ứng dụng Microsoft Store bằng liên kết `ms-windows-store://pdp/?productid=9PLQHVJ5L7L6`).
+2. Nhấn **Get / Nhận** để cài đặt. Phiên bản Microsoft Store được **Microsoft ký số chính thức** (không gặp cảnh báo SmartScreen), tự động cập nhật trong nền, cài/gỡ sạch sẽ qua Windows Settings và quản lý tự khởi động qua `StartupTask`.
+3. **Lưu ý kỹ thuật bản Store**: Gói MSIX trên Microsoft Store chạy ở quyền người dùng bình thường (không yêu cầu UAC/Admin) và lược bỏ thành phần COM tùy chọn `pdhkey_tsf.dll`, sử dụng cơ chế hook bàn phím chuẩn của PDHKey.
+
+#### Cách 2: Bộ cài độc lập từ GitHub Releases (`PDHKey-Setup-v0.3.0-x64.exe`)
 1. Tải `PDHKey-Setup-v0.3.0-x64.exe` và `SHA256SUMS.txt` từ trang [Releases](https://github.com/phamduchieu3112/pdh-key-releases/releases).
 2. Kiểm tra tính toàn vẹn SHA-256 trong PowerShell:
    ```powershell
@@ -29,7 +40,10 @@
    ```
    Đối chiếu kết quả với `SHA256SUMS.txt`.
 3. Chạy bộ cài (hỗ trợ tiếng Việt & tiếng Anh, cài theo tài khoản người dùng, không cần quyền quản trị hay môi trường lập trình).
-4. **Lưu ý tránh xung đột**: Không chạy đồng thời hai bộ gõ tiếng Việt (ví dụ UniKey) cùng lúc với PDHKey.
+
+#### Lưu ý tránh xung đột
+- Không chạy đồng thời hai bộ gõ tiếng Việt (ví dụ UniKey) cùng lúc với PDHKey.
+- Không cài đặt hoặc chạy song song cả phiên bản **Microsoft Store** và phiên bản **bộ cài `.exe` độc lập** trên cùng một máy để tránh xung đột hook bàn phím.
 
 ### Linux & macOS
 - **Linux (`PDHKey-v0.3.0-linux-x86_64.tar.gz`)**: Giải nén và chạy `./install-linux.sh` (tích hợp IBus qua `PDHKey --engine-stdio`), sau đó chọn *PDHKey* trong cài đặt bàn phím IBus.
@@ -37,8 +51,8 @@
 - **Tiện ích VS Code (`pdhkey-vscode-v0.3.0.zip`)**: Xem hướng dẫn tại `integrations/vscode-pdhkey/README.md`.
 
 ### Gỡ cài đặt (Windows)
-- Mở **Settings → Apps → Installed apps → PDHKey → Uninstall** (hoặc chạy trình gỡ cài đặt trong thư mục cài đặt).
-- Gỡ cài đặt sẽ dọn chương trình, `pdhkey_tsf.dll`, lối tắt và mục tự khởi động, đồng thời giữ lại cấu hình cá nhân tại `%LOCALAPPDATA%\PDHKey\config.json`.
+- **Phiên bản Microsoft Store**: Mở **Settings → Apps → Installed apps → PDHKey → Uninstall** (hoặc gỡ trực tiếp từ Start Menu / Microsoft Store).
+- **Phiên bản bộ cài độc lập (`.exe`)**: Mở **Settings → Apps → Installed apps → PDHKey → Uninstall** (hoặc chạy trình gỡ cài đặt trong thư mục cài đặt). Quá trình gỡ cài đặt sẽ dọn chương trình, `pdhkey_tsf.dll`, lối tắt và mục tự khởi động, đồng thời giữ lại cấu hình cá nhân tại `%LOCALAPPDATA%\PDHKey\config.json`.
 
 ## Phím tắt mặc định
 
@@ -67,7 +81,7 @@
 
 ## Giới hạn đã biết (v0.3.0)
 
-- **Chữ ký số**: Bộ cài công khai hiện **chưa được ký số Authenticode** do chưa có chứng thư ký mã thương mại (OV/EV), dù quy trình ký `signtool.exe` đã được tích hợp sẵn. Windows SmartScreen có thể hiển thị cảnh báo; hãy đối chiếu SHA-256 trước khi chạy và không tắt bảo vệ hệ thống.
+- **Chữ ký số**: Phiên bản phát hành trên **Microsoft Store** đã được **Microsoft ký số chính thức** và không hiển thị cảnh báo Windows SmartScreen. Ngược lại, bộ cài `.exe` độc lập trên GitHub Releases hiện **chưa được ký số Authenticode** do chưa có chứng thư ký mã thương mại (OV/EV), dù quy trình ký `signtool.exe` đã được tích hợp sẵn — hãy ưu tiên cài từ Microsoft Store hoặc đối chiếu SHA-256 trước khi chạy bản `.exe` và không tắt bảo vệ hệ thống.
 - **Ứng dụng chạy quyền quản trị (Administrator / UAC)**: PDHKey chạy ở quyền người dùng bình thường và không tự nâng quyền, nên Windows UIPI chặn gửi phím vào cửa sổ đang chạy Run as Administrator hoặc màn hình UAC.
 - **Thanh địa chỉ trình duyệt (Omnibox)**: Để tránh mất hoặc lặp ký tự khi trình duyệt gợi ý tự hoàn thành, PDHKey bỏ qua an toàn thanh địa chỉ của trình duyệt; các ô `<input>`, `<textarea>` và `contenteditable` trên trang web hoạt động bình thường.
 
@@ -76,5 +90,4 @@
 - [Hướng dẫn tiếng Anh (English Guide)](docs/GUIDE_EN.md)
 - [Quyền riêng tư & Bảo mật](docs/PRIVACY_AND_SECURITY.md)
 - [Khắc phục sự cố](docs/TROUBLESHOOTING.md)
-- [Hướng dẫn biên dịch từ mã nguồn](docs/BUILDING.md)
 - [Lịch sử phiên bản (CHANGELOG)](CHANGELOG.md)
