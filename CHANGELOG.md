@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.3.3] - 2027-01-01
+
+- Bản phát hành để kiểm tra quy trình cập nhật trong ứng dụng, không thay đổi tính năng.
+
 ## [0.3.1] - 2026-12-19
 
 ### Changed
