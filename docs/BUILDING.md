@@ -33,8 +33,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\package-local.ps1
 (Tùy chọn ký số Authenticode nếu có chứng thư: đặt `PDHKEY_SIGN_THUMBPRINT` hoặc `PDHKEY_SIGN_PFX` + `PDHKEY_SIGN_PASSWORD` trước khi chạy `package-local.ps1`.)
 
 Sản phẩm tạo ra nằm tại:
-- `dist\PDHKey-Setup-v0.3.1-x64.exe`
-- `dist\pdhkey-vscode-v0.3.1.zip`
+- `dist\PDHKey-Setup-v0.3.4-x64.exe`
+- `dist\pdhkey-vscode-v0.3.4.zip`
 - `dist\SHA256SUMS.txt`
 
 ### Windows Microsoft Store (MSIX)
@@ -42,7 +42,7 @@ Sản phẩm tạo ra nằm tại:
 .\scripts\generate-msix-assets.ps1
 .\scripts\package-msix.ps1 -Mode Store
 ```
-Sản phẩm tạo ra nằm tại `dist\PDHKey-v0.3.1-x64.msix` (chưa ký để Microsoft ký số khi nộp Partner Center). Xem chi tiết quy trình kiểm thử WACK và nộp bản cập nhật tại [docs/MSIX_STORE_GUIDE.md](MSIX_STORE_GUIDE.md).
+Sản phẩm tạo ra nằm tại `dist\PDHKey-v0.3.4-x64.msix` (chưa ký để Microsoft ký số khi nộp Partner Center). Xem chi tiết quy trình kiểm thử WACK và nộp bản cập nhật tại [docs/MSIX_STORE_GUIDE.md](MSIX_STORE_GUIDE.md).
 
 ### Linux & macOS
 ```bash
