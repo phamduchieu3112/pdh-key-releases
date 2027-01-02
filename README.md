@@ -93,3 +93,7 @@
 - [Hướng dẫn biên dịch từ mã nguồn](docs/BUILDING.md)
 - [Hướng dẫn đóng gói & nộp Microsoft Store (MSIX)](docs/MSIX_STORE_GUIDE.md)
 - [Lịch sử phiên bản (CHANGELOG)](CHANGELOG.md)
+
+## Bản quyền
+
+© Phạm Đức Hiếu. Giữ mọi quyền. PDHKey miễn phí để sử dụng nhưng không phải mã nguồn mở. Xem [LICENSE](LICENSE) để biết những việc được và không được phép. Các thành phần bên thứ ba thuộc về chủ sở hữu của chúng và theo giấy phép riêng.

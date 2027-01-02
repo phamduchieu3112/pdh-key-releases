@@ -1,0 +1,105 @@
+GIẤY PHÉP SỬ DỤNG PDHKey
+
+Bản quyền © Phạm Đức Hiếu. Giữ mọi quyền.
+(English version below.)
+
+1. Phạm vi
+   Giấy phép này áp dụng cho PDHKey, các bản phát hành, tên, biểu tượng, hình
+   ảnh và tài liệu trong kho này (gọi chung là "Phần mềm"), trừ các thành phần
+   bên thứ ba nêu ở mục 5. Khi tải, cài đặt hoặc sử dụng Phần mềm, bạn đồng ý
+   với giấy phép này.
+
+2. Bạn được phép
+   - Cài đặt và sử dụng Phần mềm miễn phí cho mục đích cá nhân, học tập hoặc
+     công việc.
+   - Giữ và dùng kết quả bạn tạo ra bằng Phần mềm, kể cả cho mục đích thương
+     mại. Tác giả không đòi quyền sở hữu với kết quả đó. Nội dung bên thứ ba có
+     trong kết quả vẫn theo giấy phép riêng của nội dung ấy.
+   - Chia sẻ đường dẫn tới trang chính thức của Phần mềm.
+
+3. Nếu chưa có văn bản đồng ý của tác giả, bạn không được
+   - Sao chép, đăng lại hoặc phân phối lại Phần mềm, toàn bộ hay một phần.
+   - Bán, cho thuê, cấp phép lại hoặc đóng gói Phần mềm vào sản phẩm khác.
+   - Sửa đổi, dịch ngược hoặc tạo sản phẩm phái sinh từ Phần mềm.
+   - Xóa hoặc thay đổi thông báo bản quyền.
+   - Dùng tên, biểu tượng hoặc giao diện của Phần mềm khiến người khác nhầm
+     rằng sản phẩm của bạn là của tác giả hoặc được tác giả bảo trợ.
+
+4. Ngoại lệ
+   Mục 3 không hạn chế những quyền mà pháp luật không cho phép loại bỏ, những
+   quyền mà Điều khoản dịch vụ của GitHub trao cho người dùng GitHub, hoặc
+   những quyền mà giấy phép của thành phần bên thứ ba trao cho bạn. Bạn được
+   sửa đổi các thành phần LGPL để tự sử dụng và dịch ngược Phần mềm nhằm gỡ lỗi
+   các sửa đổi đó.
+
+5. Thành phần bên thứ ba
+   Các thành phần bên thứ ba thuộc về chủ sở hữu của chúng và theo giấy phép
+   riêng. Nếu giấy phép này mâu thuẫn với giấy phép của một thành phần thì giấy
+   phép của thành phần đó được áp dụng cho thành phần ấy.
+   Bản cài từ Microsoft Store còn theo điều khoản của Microsoft Store.
+
+6. Không bảo đảm
+   Phần mềm được cung cấp "nguyên trạng", không kèm bảo đảm nào. Trong phạm vi
+   pháp luật cho phép, tác giả không chịu trách nhiệm về thiệt hại phát sinh từ
+   việc sử dụng Phần mềm.
+
+7. Chấm dứt
+   Quyền sử dụng của bạn chấm dứt nếu bạn vi phạm giấy phép này.
+
+8. Liên hệ và ngôn ngữ
+   Xin phép sử dụng khác hoặc báo vi phạm tại:
+   https://github.com/phamduchieu3112/pdh-key-releases/issues
+   Nếu hai bản ngôn ngữ khác nhau, bản tiếng Việt được ưu tiên.
+
+----------------------------------------------------------------------
+
+PDHKey LICENSE
+
+Copyright © Phạm Đức Hiếu. All rights reserved.
+
+1. Scope
+   This license covers PDHKey, its releases, and the names, icons, images and
+   documentation in this repository (the "Software"), except the third-party
+   components in section 5. By downloading, installing or using the Software,
+   you agree to this license.
+
+2. You may
+   - Install and use the Software free of charge for personal, educational or
+     work purposes.
+   - Keep and use the output you create with the Software, including
+     commercially. The author claims no ownership of it. Third-party content
+     in that output remains under its own license.
+   - Share links to the official pages of the Software.
+
+3. Without the author's written permission, you may not
+   - Copy, repost or redistribute the Software, in whole or in part.
+   - Sell, rent, sublicense or bundle the Software into another product.
+   - Modify, reverse engineer or create derivative works of the Software.
+   - Remove or alter copyright notices.
+   - Use the Software's name, icon or interface in a way that suggests your
+     product comes from, or is endorsed by, the author.
+
+4. Exceptions
+   Section 3 does not limit rights that the law does not allow to be excluded,
+   rights that the GitHub Terms of Service grant to GitHub users, or rights
+   granted to you by third-party licenses. You may modify LGPL components for
+   your own use and reverse engineer the Software to debug those modifications.
+
+5. Third-party components
+   Third-party components belong to their owners and are under their own
+   licenses. If this license conflicts with a component's license, the
+   component's license governs that component.
+   Copies installed from Microsoft Store are also subject to its terms.
+
+6. No warranty
+   The Software is provided "as is", without warranty of any kind. To the
+   extent permitted by law, the author is not liable for damages arising from
+   use of the Software.
+
+7. Termination
+   Your right to use the Software ends if you breach this license.
+
+8. Contact and language
+   For other permissions or to report a violation:
+   https://github.com/phamduchieu3112/pdh-key-releases/issues
+   If the two versions differ, the Vietnamese version prevails.
