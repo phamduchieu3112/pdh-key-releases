@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.3.4] - 2027-01-02
+
+- Kèm giấy phép sử dụng (`LICENSE`) trong bộ cài Windows, gói Microsoft Store, Linux và macOS. Không thay đổi tính năng.
+
 ## [0.3.3] - 2027-01-01
 
 - Bản phát hành để kiểm tra quy trình cập nhật trong ứng dụng, không thay đổi tính năng.
